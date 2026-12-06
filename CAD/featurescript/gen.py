@@ -48,7 +48,7 @@ a=math.atan(pitch/(2*math.pi*RH)); ts=np.array([0,math.cos(a),math.sin(a)])
 w('    fHelixTrack(context, id + "spiral", %s, %.4f, %.4f, %s);'%(V([RH,0,Z0]),pitch,turns,U(ts))); add("Spiral","spiral")
 w('    revolveProfile(context, id + "sleeve", [[11.3,88],[14.5,88],[14.5,165],[11.3,165]]);'); add("Spiral","sleeve")
 for k in range(1,12):
-    th=math.radians(60*k); zc=Z0+pitch*th/(2*math.pi); rad=np.array([math.cos(th),math.sin(th),0])
+    th=math.radians(60*k); zc=Z0+pitch*th/(2*math.pi); rad=np.array([math.cos(-th),math.sin(-th),0])
     o=np.array([0,0,0.0]); 
     w('    orientedBox(context, id + "spoke%d", %s, %s, %s, [13.5, %.2f, -2.5, 2.5, %.2f, %.2f]);'%(k,V([0,0,0]),U(rad),U([0,0,1]),RH-2,zc-ro-4,zc-ri-0.8)); add("Spiral","spoke%d"%k)
 # --- run segments
@@ -56,10 +56,12 @@ cols={}
 segname=lambda j: "Run %d"%(j+1) if j<6 else "Finish Bowl"
 for j in range(7):
     a_,b_=JS[j],(JS[j+1] if j<6 else L)
-    ss=list(np.arange(a_,b_,8))+[b_]
-    pts=[at(s)[0] for s in ss]; t0=at(a_)[1]; t1=at(b_)[1]
-    if j==0: t0=ts*-1
-    w('    fSplineTrack(context, id + "seg%d", [%s], %s, %s);'%(j,", ".join(V(p) for p in pts),U(t0*(b_-a_)),U(t1*(b_-a_)))); add(segname(j),"seg%d"%j)
+    nsub=int(math.ceil((b_-a_)/25.0)); edges=np.linspace(a_,b_,nsub+1)
+    for k in range(nsub):
+        sa,sb=edges[k],edges[k+1]
+        pts=[at(s)[0] for s in np.linspace(sa,sb,4)]; t0=at(sa)[1]; t1=at(sb)[1]
+        if j==0 and k==0: t0=ts*-1
+        w('    fSplineTrack(context, id + "seg%d_%d", [%s], %s, %s);'%(j,k,", ".join(V(p) for p in pts),U(t0*(sb-sa)),U(t1*(sb-sa)))); add(segname(j),"seg%d_%d"%(j,k))
 # --- joints
 for j,s in enumerate(JS):
     p,t,th=at(s)
@@ -82,7 +84,7 @@ for j,s in enumerate(JS):
     w('    fCylinder(context, id + "phole%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.25 * millimeter });'%(j,V([q[0],q[1],q[2]-1]),V([q[0],q[1],q[2]+5.5])))
     w('    subtractFrom(context, id + "phs%d", qCreatedBy(id + "ja%d", EntityType.BODY), qCreatedBy(id + "phole%d", EntityType.BODY));'%(j,j,j))
 # --- bowl
-w('    revolveProfileAt(context, id + "bowl", %s, [[0,0],[%.1f,0],[%.1f,%.1f],[%.1f,%.1f],[8,5],[0,4.5]]);'%(V([C[0],C[1],0]),Rb+2.5,Rb+2.5,hb,Rb,hb)); add("Finish Bowl","bowl")
+w('    revolveProfileAt(context, id + "bowl", %s, [[0,2],[%.1f,%.1f],[%.1f,0],[%.1f,0],[%.1f,%.1f],[%.1f,%.1f],[8,5],[0,4.5]]);'%(V([C[0],C[1],0]),Rb,hb-3,Rb,Rb+2.5,Rb+2.5,hb,Rb,hb)); add("Finish Bowl","bowl")
 w('    try silent { bowlRib(context, id + "rib", %s, %.4f); }'%(V([C[0],C[1],0]),15/47)); add("Finish Bowl","rib")
 pr,_,_=at(sr)
 w('    fCylinder(context, id + "rimpost", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 3.5 * millimeter });'%(V([pr[0],pr[1],hb-1]),V([pr[0],pr[1],pr[2]-ri-0.8]))); add("Finish Bowl","rimpost")

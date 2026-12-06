@@ -45,7 +45,7 @@ function fSplineTrack(context is Context, id is Id, pts is array, d0 is Vector, 
 function fHelixTrack(context is Context, id is Id, start is Vector, pitch is number, turns is number, t is Vector)
 {
     opHelix(context, id + "hx", { "direction" : vector(0, 0, 1), "axisStart" : P(0, 0, 0), "startPoint" : start,
-                "interval" : vector(0, turns), "clockwise" : false, "helicalPitch" : pitch * millimeter, "spiralPitch" : 0 * meter });
+                "interval" : vector(0, turns), "clockwise" : true, "helicalPitch" : pitch * millimeter, "spiralPitch" : 0 * meter });
     uSketch(context, id + "sk", start, t);
     opSweep(context, id + "sw", { "profiles" : qSketchRegion(id + "sk"), "path" : qCreatedBy(id + "hx", EntityType.EDGE) });
     opDeleteBodies(context, id + "del", { "entities" : qUnion([qCreatedBy(id + "sk", EntityType.BODY), qCreatedBy(id + "hx", EntityType.BODY)]) });
