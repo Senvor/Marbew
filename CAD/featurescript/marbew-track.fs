@@ -164,7 +164,7 @@ export const marbewWavyRun = defineFeature(function(context is Context, id is Id
 
         // Pillars with round feet at every second wave trough/peak
         var k = 0;
-        for (var i = 8; i <= n; i += 8)
+        for (var i = 8; i <= n - 8; i += 8)
         {
             const p = pts[i];
             fCylinder(context, id + ("pillar" ~ k), { "bottomCenter" : vector(p[0], p[1], zero), "topCenter" : vector(p[0], p[1], p[2] - ri - 1.2 * millimeter), "radius" : definition.pr });
@@ -172,4 +172,44 @@ export const marbewWavyRun = defineFeature(function(context is Context, id is Id
             k += 1;
         }
         opBoolean(context, id + "union", { "tools" : qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), "operationType" : BooleanOperationType.UNION });
+    });
+
+// Marbew finish bowl: vortex bowl the run's end drops into tangentially, with a post from the rim up to the track.
+annotation { "Feature Type Name" : "Marbew Finish Bowl" }
+export const marbewFinishBowl = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Track X" }
+        isLength(definition.tx, { (millimeter) : [-500, 12.8, 500] } as LengthBoundSpec);
+        annotation { "Name" : "Track end Y" }
+        isLength(definition.ty, { (millimeter) : [-1000, -170, 1000] } as LengthBoundSpec);
+        annotation { "Name" : "Entry radius" }
+        isLength(definition.re, { (millimeter) : [10, 30, 200] } as LengthBoundSpec);
+        annotation { "Name" : "Bowl inner radius" }
+        isLength(definition.rb, { (millimeter) : [15, 35, 200] } as LengthBoundSpec);
+        annotation { "Name" : "Rim height" }
+        isLength(definition.h, { (millimeter) : [5, 16, 100] } as LengthBoundSpec);
+        annotation { "Name" : "Post top height" }
+        isLength(definition.postTop, { (millimeter) : [5, 24, 200] } as LengthBoundSpec);
+    }
+    {
+        const zero = 0 * meter;
+        const mm = millimeter;
+        const cx = definition.tx - definition.re;
+        const cy = definition.ty;
+        const rb = definition.rb;
+        const h = definition.h;
+        const c = vector(cx, cy, zero);
+        var sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(c, vector(0, -1, 0), vector(1, 0, 0)) });
+        skPolyline(sk, "p", { "points" : [
+                        vector(zero, zero), vector(rb + 2 * mm, zero), vector(rb + 2 * mm, h), vector(rb, h),
+                        vector(6 * mm, 5 * mm), vector(zero, 4 * mm), vector(zero, zero)] });
+        skSolve(sk);
+        opRevolve(context, id + "rev", { "entities" : qSketchRegion(id + "sk"), "axis" : line(c, vector(0, 0, 1)), "angleForward" : 2 * PI * radian });
+        opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+        // Post standing on the rim, under the track where it crosses the rim
+        const dy = sqrt((rb + 1 * mm) ^ 2 - definition.re ^ 2);
+        fCylinder(context, id + "post", { "bottomCenter" : vector(definition.tx, cy + dy, h - 1 * mm), "topCenter" : vector(definition.tx, cy + dy, definition.postTop), "radius" : 3 * mm });
+        opBoolean(context, id + "union", { "tools" : qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), "operationType" : BooleanOperationType.UNION });
+        setProperty(context, { "entities" : qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), "propertyType" : PropertyType.NAME, "value" : "Marbew Track" });
     });
