@@ -68,20 +68,26 @@ for j,s in enumerate(JS):
     if j==0: t=-ts; p=np.array([RH,0,Z0])
     A=("Spiral" if j==0 else segname(j-1)); B=segname(j)
     x,y,z=frame(t)
-    w('    orientedBox(context, id + "ja%d", %s, %s, %s, [-10, 0, -7, 7, %.2f, %.2f]);'%(j,V(p),U(x),U(z),-(ro+6),-(ri+0.7))); add(A,"ja%d"%j)
-    w('    orientedBox(context, id + "jb%d", %s, %s, %s, [0, 10, -7, 7, %.2f, %.2f]);'%(j,V(p),U(x),U(z),-(ro+6),-(ri+0.7))); add(B,"jb%d"%j)
+    w('    orientedBox(context, id + "ja%d", %s, %s, %s, [-10, 0, -9, 9, %.2f, %.2f]);'%(j,V(p),U(x),U(z),-(ro+6),-(ri+0.7))); add(A,"ja%d"%j)
+    w('    orientedBox(context, id + "jb%d", %s, %s, %s, [0, 10, -9, 9, %.2f, %.2f]);'%(j,V(p),U(x),U(z),-(ro+6),-(ri+0.7))); add(B,"jb%d"%j)
     zm=-(ro+6+ri+0.7)/2
-    w('    fCylinder(context, id + "peg%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.1 * millimeter });'%(j,V(loc(p,t,-1,0,zm)),V(loc(p,t,8,0,zm)))); add(A,"peg%d"%j)
-    w('    fCylinder(context, id + "hole%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.35 * millimeter });'%(j,V(loc(p,t,0,0,zm)),V(loc(p,t,8.5,0,zm))))
-    w('    subtractFrom(context, id + "hs%d", qCreatedBy(id + "jb%d", EntityType.BODY), qCreatedBy(id + "hole%d", EntityType.BODY));'%(j,j,j))
+    for side,yy in ((0,-4.5),(1,4.5)):
+        w('    fCylinder(context, id + "peg%d_%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.0 * millimeter });'%(j,side,V(loc(p,t,-1,yy,zm)),V(loc(p,t,7.5,yy,zm)))); add(A,"peg%d_%d"%(j,side))
+        w('    fCylinder(context, id + "pegtip%d_%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 1.6 * millimeter });'%(j,side,V(loc(p,t,7.4,yy,zm)),V(loc(p,t,8,yy,zm)))); add(A,"pegtip%d_%d"%(j,side))
+        w('    fCylinder(context, id + "hole%d_%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.15 * millimeter });'%(j,side,V(loc(p,t,-0.01,yy,zm)),V(loc(p,t,8.5,yy,zm))))
+        w('    subtractFrom(context, id + "hs%d_%d", qCreatedBy(id + "jb%d", EntityType.BODY), qCreatedBy(id + "hole%d_%d", EntityType.BODY));'%(j,side,j,j,side))
     # pillar under A half at local x=-5
     q=loc(p,t,-5,0,-(ro+6)); zb=4.0 if j==0 else 3.0
     pn="Pillar %d"%(j+1)
     w('    fCylinder(context, id + "pil%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 4 * millimeter });'%(j,V([q[0],q[1],zb]),V([q[0],q[1],q[2]-0.3]))); add(pn,"pil%d"%j)
+    if j==0:
+        w('    fCylinder(context, id + "basepeg", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.5 * millimeter });'%(V([q[0],q[1],1]),V([q[0],q[1],4.2]))); add(pn,"basepeg")
+        w('    fCylinder(context, id + "basehole", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.65 * millimeter });'%(V([q[0],q[1],0.5]),V([q[0],q[1],4.5])))
+        w('    subtractFrom(context, id + "bhs", qCreatedBy(id + "base", EntityType.BODY), qCreatedBy(id + "basehole", EntityType.BODY));')
     if j>0:
         w('    fCylinder(context, id + "foot%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 11 * millimeter });'%(j,V([q[0],q[1],0]),V([q[0],q[1],3]))); add(pn,"foot%d"%j)
     w('    fCylinder(context, id + "ppeg%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2 * millimeter });'%(j,V([q[0],q[1],q[2]-0.5]),V([q[0],q[1],q[2]+5]))); add(pn,"ppeg%d"%j)
-    w('    fCylinder(context, id + "phole%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.25 * millimeter });'%(j,V([q[0],q[1],q[2]-1]),V([q[0],q[1],q[2]+5.5])))
+    w('    fCylinder(context, id + "phole%d", { "bottomCenter" : %s, "topCenter" : %s, "radius" : 2.15 * millimeter });'%(j,V([q[0],q[1],q[2]-1]),V([q[0],q[1],q[2]+5.5])))
     w('    subtractFrom(context, id + "phs%d", qCreatedBy(id + "ja%d", EntityType.BODY), qCreatedBy(id + "phole%d", EntityType.BODY));'%(j,j,j))
 # --- bowl
 w('    revolveProfileAt(context, id + "bowl", %s, [[0,2],[%.1f,%.1f],[%.1f,0],[%.1f,0],[%.1f,%.1f],[%.1f,%.1f],[8,5],[0,4.5]]);'%(V([C[0],C[1],0]),Rb,hb-3,Rb,Rb+2.5,Rb+2.5,hb,Rb,hb)); add("Finish Bowl","bowl")
