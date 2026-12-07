@@ -84,13 +84,24 @@ Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the 
 ## How to Assemble
 
 1. Put the tower on the table. It's the base for everything.
-2. Slide the spiral down over the tower's centre column.
-3. Press the funnel onto the top of the tower.
-4. Press pillar 1 into the hole in the tower base.
-5. Join the track runs in order, run 1 to run 6. Each joint has two pegs on one piece and two holes on the next, just push them together.
-6. Press each pillar's top peg into the hole under its track joint. Pillars go from tallest (near the tower) to shortest (near the bowl).
-7. Push the end of run 6 into the notch on the finish bowl rim.
+2. Install pillar 1 first. It's the first track support: its bottom peg goes into the hole in the tower base, and its top peg will hold up the end of the spiral where run 1 joins.
+3. Slide the spiral down over the tower's centre column so its end drops onto pillar 1's top peg.
+4. Press the funnel onto the top of the tower.
+5. Join the track in order: spiral to run 1, then run 1 to run 6. Each joint has two pegs on one piece and two holes on the next, just push them together.
+6. Add the remaining pillars (2 to 7), one under each joint. Press each pillar's top peg into the hole under the joint. They go from tallest near the tower to shortest near the bowl.
+7. Join run 6 to the finish bowl the same way, with its two pegs. The track goes over the rim through the notch.
 8. Test with one marble, then a few at once.
+
+## Running the Scripts
+
+These were written in my working folder, so some paths are hardcoded to `/workspace/work/Marbew/`. Change them to your clone's path before running. Needs Python with `numpy`, `trimesh`, `scipy`, `rtree` and `manifold3d` (plus `matplotlib` for the GIF).
+
+- **`sim/sim.py`** - marble physics sim. Run from the repo root: `python sim/sim.py CAD/v2-parts/ 10 14` (parts folder, number of marbles, seconds). Writes `traj.json`.
+- **`sim/render.py`** - turns a sim run into a GIF: `python sim/render.py traj.json out.gif`. Part paths are hardcoded.
+- **`sim/analyze.py`** - prints which parts each marble touched and if any got stuck: `python sim/analyze.py traj.json`. Part paths are hardcoded.
+- **`scripts/gen.py`** - writes the Onshape FeatureScript. Needs `path.json` (make it with `CAD/featurescript/path.py`) and `header.fs` in the same folder.
+- **`scripts/check2.py`** - fit check for every peg, hole and slide-on joint. Needs `gen.py` and `path.json` in the same folder. Part paths are hardcoded.
+- **`scripts/export.py`** - re-exports the STLs from Onshape. Needs your own Onshape API keys and the document IDs inside the script.
 
 ## Bill Of Materials
 
