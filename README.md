@@ -79,7 +79,7 @@ All print files are in `CAD/v1-parts/` (STL), with a STEP export in `CAD/step/`.
 | Pillars | 7 | `pillar-1.stl` to `pillar-7.stl` |
 | Finish bowl | 1 | `finish-bowl.stl` |
 
-Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the spiral and tower. It's about 334 cm³ of plastic solid, so well under one 1 kg spool.
+Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the spiral and tower. It's about 333 cm³ of plastic solid, so well under one 1 kg spool. Not printed yet, so the pegs may need a small tweak for your printer.
 
 ## How to Assemble
 
@@ -92,17 +92,6 @@ Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the 
 7. Join run 6 to the finish bowl the same way, with its two pegs. The track goes over the rim through the notch.
 8. Test with one marble, then a few at once.
 
-## Running the Scripts
-
-These were written in my working folder, so some paths are hardcoded to `/workspace/work/Marbew/`. Change them to your clone's path before running. Needs Python with `numpy`, `trimesh`, `scipy`, `rtree` and `manifold3d` (plus `matplotlib` for the GIF).
-
-- **`sim/sim.py`** - marble physics sim. Run from the repo root: `python sim/sim.py CAD/v1-parts/ 10 14` (parts folder, number of marbles, seconds). Writes `traj.json`.
-- **`sim/render.py`** - turns a sim run into a GIF: `python sim/render.py traj.json out.gif`. Part paths are hardcoded.
-- **`sim/analyze.py`** - prints which parts each marble touched and if any got stuck: `python sim/analyze.py traj.json`. Part paths are hardcoded.
-- **`scripts/gen.py`** - writes the Onshape FeatureScript. Needs `path.json` (make it with `CAD/featurescript/path.py`) and `header.fs` in the same folder.
-- **`scripts/check2.py`** - fit check for every peg, hole and slide-on joint. Needs `gen.py` and `path.json` in the same folder. Part paths are hardcoded.
-- **`scripts/export.py`** - re-exports the STLs from Onshape. Needs your own Onshape API keys and the document IDs inside the script.
-
 ## Bill Of Materials
 
 Also in [BOM.csv](BOM.csv).
@@ -113,6 +102,7 @@ BOM coming soon, I'm re-checking parts and prices.
 
 - **Onshape** - 3D CAD (FeatureScript)
 - **Python (numpy, trimesh)** - model generation, fit checks and the marble sim
+- **Hark (AI)** - helped generate the CAD, fit checks and the sim
 
 ## Project Structure
 
@@ -128,14 +118,6 @@ Marbew/
 ├── sim/                    # marble physics sim and animation
 └── BOM.csv                 # bill of materials
 ```
-
-## Known Issues
-
-- Not printed yet, so peg fits may need a small tolerance tweak for your printer.
-
-## Credits
-
-Parts of the CAD generation, fit checks and the marble sim were made with help from Hark (AI). This is declared on the Forge project as made with AI.
 
 ## License
 
