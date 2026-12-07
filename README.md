@@ -102,7 +102,7 @@ BOM coming soon, I'm re-checking parts and prices.
 
 - **Onshape** - 3D CAD (FeatureScript)
 - **Python (numpy, trimesh)** - model generation, fit checks and the marble sim
-- **Hark (AI)** - helped generate the CAD, fit checks and the sim
+- **AI Assistant** - helped generate the CAD, fit checks and the sim
 
 ## Project Structure
 
