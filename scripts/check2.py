@@ -1,7 +1,7 @@
 import trimesh, glob, numpy as np, math, itertools
 exec(open('gen.py').read().split('out=[]')[0])
 a_=math.atan(pitch/(2*math.pi*RH)); ts=np.array([0,math.cos(a_),math.sin(a_)])
-P='/workspace/work/Marbew/CAD/v2-parts/'
+P='/workspace/work/Marbew/CAD/v1-parts/'
 M={f.split('/')[-1][:-4]:trimesh.load(f) for f in glob.glob(P+'*.stl')}
 segs=["spiral"]+["run-%d"%k for k in range(1,7)]+["finish-bowl"]
 def ring(c0,c1,r,n=24,m=6):

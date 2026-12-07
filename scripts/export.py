@@ -8,8 +8,8 @@ meshes=[]
 for b in T["bodies"]:
     tri=[[[v["x"],v["y"],v["z"]] for v in fc["vertices"]] for f in b["faces"] for fc in f["facets"]]
     m=trimesh.Trimesh(**trimesh.triangles.to_kwargs(np.array(tri)*1000.0)); m.merge_vertices(digits_vertex=5); m.fix_normals()
-    m.export(f"{R}/CAD/v2-parts/"+b["name"].replace(" ","-").lower()+".stl"); meshes.append(m); print(b["name"],len(m.faces),m.is_watertight)
-trimesh.util.concatenate(meshes).export(f"{R}/CAD/marbew-v2-full.stl")
+    m.export(f"{R}/CAD/v1-parts/"+b["name"].replace(" ","-").lower()+".stl"); meshes.append(m); print(b["name"],len(m.faces),m.is_watertight)
+trimesh.util.concatenate(meshes).export(f"{R}/CAD/marbew-v1-full.stl")
 if "img" in sys.argv:
     for v in ("isometric","front","top"):
         j=json.loads(curl("-H","Accept: application/json",f"{B}/partstudios/d/{D}/w/{W}/e/{PS}/shadedviews?viewMatrix={v}&outputHeight=700&outputWidth=1100&pixelSize=0"))

@@ -1,6 +1,6 @@
 import json,numpy as np,trimesh,glob,sys
 a=np.array(json.load(open(sys.argv[1] if len(sys.argv)>1 else 'traj.json'))['traj']); dt=0.02
-M={f.split('/')[-1][:-4]:trimesh.load(f) for f in sorted(glob.glob('/workspace/work/Marbew/CAD/v2-parts/*.stl'))}
+M={f.split('/')[-1][:-4]:trimesh.load(f) for f in sorted(glob.glob('/workspace/work/Marbew/CAD/v1-parts/*.stl'))}
 names=list(M); 
 for i in range(a.shape[1]):
     P=a[:,i]; ds=np.array([trimesh.proximity.closest_point(M[n],P)[1] for n in names])  # parts x T

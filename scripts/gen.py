@@ -129,5 +129,5 @@ for name,ids in parts.items():
     w('    finishPart(context, id + "%s", %s, "%s", color(%s));'%(name.replace(" ","_"),q,name,colormap[name]))
 body="\n".join(out)
 fs=open('header.fs').read().replace("//BODY",body)
-open('marbew_v2.fs','w').write(fs)
+open('marbew_v1.fs','w').write(fs)
 print(len(fs), list(parts))

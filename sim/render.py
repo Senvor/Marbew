@@ -7,12 +7,12 @@ d=json.load(open(sys.argv[1])); a=np.array(d['traj']); dt=d['dt']
 out=sys.argv[2]
 cols={'tower':'#14a39a','funnel':'#14a39a','spiral':'#f5781f','finish-bowl':'#14a39a'}
 fig=plt.figure(figsize=(7,7),dpi=90); ax=fig.add_subplot(111,projection='3d')
-for f in sorted(glob.glob('/workspace/work/Marbew/CAD/v2-parts/*.stl')):
+for f in sorted(glob.glob('/workspace/work/Marbew/CAD/v1-parts/*.stl')):
     n=f.split('/')[-1][:-4]; m=trimesh.load(f)
     c=cols.get(n, '#14a39a' if n.startswith('run') and int(n[-1])%2 else ('#f5781f' if n.startswith('run') else '#e8e8e2'))
     pc=Poly3DCollection(m.triangles, facecolor=c, edgecolor='none', alpha=0.35 if n in ('funnel','tower') else 0.55)
     ax.add_collection3d(pc)
-allv=trimesh.load('/workspace/work/Marbew/CAD/marbew-v2-full.stl').bounds
+allv=trimesh.load('/workspace/work/Marbew/CAD/marbew-v1-full.stl').bounds
 c=allv.mean(0); r=(allv[1]-allv[0]).max()/2
 ax.set_xlim(c[0]-r,c[0]+r); ax.set_ylim(c[1]-r,c[1]+r); ax.set_zlim(0,2*r*0.6)
 ax.set_box_aspect((1,1,0.6)); ax.set_axis_off(); ax.view_init(elev=28, azim=-60)

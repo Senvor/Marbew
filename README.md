@@ -8,7 +8,7 @@ A fully 3D-printed marble race that snaps together with press-fit pegs. No glue,
 
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/Marbew)
 
-<img src="images/v2-isometric.png" alt="Marbew 3D render, isometric" width="800" />
+<img src="images/v1-isometric.png" alt="Marbew 3D render, isometric" width="800" />
 
 </div>
 
@@ -39,7 +39,7 @@ I wanted a fun desk toy that anyone with a 3D printer can make from a single spo
 The model was made in **Onshape**.
 
 <div align="center">
-  <img src="images/v2-front.png" alt="Marbew front view" width="700" />
+  <img src="images/v1-front.png" alt="Marbew front view" width="700" />
   <br/>
   <i>Front view of the full run.</i>
 </div>
@@ -53,7 +53,7 @@ The model was made in **Onshape**.
 | <img src="images/wavy-run.png" alt="Wavy run" width="350" /> | <img src="images/finish-bowl.png" alt="Finish bowl" width="350" /> |
 
 <div align="center">
-  <img src="images/v2-joint-exploded.png" alt="Track joint exploded view" width="600" />
+  <img src="images/v1-joint-exploded.png" alt="Track joint exploded view" width="600" />
   <br/>
   <i>How the track pieces join, with twin press-fit pegs.</i>
 </div>
@@ -68,7 +68,7 @@ Before printing, the track was tested with a marble physics sim. 10 marbles drop
 
 ## Parts to Print
 
-All print files are in `CAD/v2-parts/` (STL), with a STEP export in `CAD/step/`.
+All print files are in `CAD/v1-parts/` (STL), with a STEP export in `CAD/step/`.
 
 | Part | Qty | File |
 |---|---:|---|
@@ -96,7 +96,7 @@ Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the 
 
 These were written in my working folder, so some paths are hardcoded to `/workspace/work/Marbew/`. Change them to your clone's path before running. Needs Python with `numpy`, `trimesh`, `scipy`, `rtree` and `manifold3d` (plus `matplotlib` for the GIF).
 
-- **`sim/sim.py`** - marble physics sim. Run from the repo root: `python sim/sim.py CAD/v2-parts/ 10 14` (parts folder, number of marbles, seconds). Writes `traj.json`.
+- **`sim/sim.py`** - marble physics sim. Run from the repo root: `python sim/sim.py CAD/v1-parts/ 10 14` (parts folder, number of marbles, seconds). Writes `traj.json`.
 - **`sim/render.py`** - turns a sim run into a GIF: `python sim/render.py traj.json out.gif`. Part paths are hardcoded.
 - **`sim/analyze.py`** - prints which parts each marble touched and if any got stuck: `python sim/analyze.py traj.json`. Part paths are hardcoded.
 - **`scripts/gen.py`** - writes the Onshape FeatureScript. Needs `path.json` (make it with `CAD/featurescript/path.py`) and `header.fs` in the same folder.
@@ -120,9 +120,9 @@ BOM coming soon, I'm re-checking parts and prices.
 Marbew/
 ├── CAD/
 │   ├── step/               # STEP export of the full model
-│   ├── v2-parts/           # one STL per printable part
-│   ├── marbew-v2-full.stl  # whole run in one STL
-│   └── featurescript/      # Onshape FeatureScript source and checks
+│   ├── v1-parts/           # one STL per printable part
+│   ├── marbew-v1-full.stl  # whole run in one STL
+│   └── featurescript/      # path helper used by scripts/gen.py
 ├── images/                 # README images
 ├── scripts/                # model generator, export and fit checks
 ├── sim/                    # marble physics sim and animation

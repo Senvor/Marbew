@@ -1,7 +1,7 @@
 FeatureScript 3112;
 import(path : "onshape/std/common.fs", version : "3112.0");
 
-// Marbew v2: modular marble run matching the cover art. All units mm.
+// Marbew v1: modular marble run matching the cover art. All units mm.
 function P(x is number, y is number, z is number) returns Vector { return vector(x, y, z) * millimeter; }
 
 function revolveProfileAt(context is Context, id is Id, c is Vector, pts is array)
@@ -88,8 +88,8 @@ function finishPart(context is Context, id is Id, q is Query, name is string, co
     setProperty(context, { "entities" : qBodyType(q, BodyType.SOLID), "propertyType" : PropertyType.APPEARANCE, "value" : col });
 }
 
-annotation { "Feature Type Name" : "Marbew V2" }
-export const marbewV2 = defineFeature(function(context is Context, id is Id, definition is map)
+annotation { "Feature Type Name" : "Marbew V1" }
+export const marbewV1 = defineFeature(function(context is Context, id is Id, definition is map)
     precondition { }
     {
 //BODY
