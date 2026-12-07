@@ -22,7 +22,7 @@ I opened Marbew again and drew a wavy spline in Sketch 1 on the Front plane, thi
 
 **1h**
 
-today i started building the actual marble run like my cover. made a funnel tower first, 140mm tall with a hollow tube so the marble drops straight down the middle. then wrapped a 3 turn spiral track around the tower using the same U channel size as my first track (fits 8mm marbles). filled the bottom of the tube and cut a sloped tunnel so the marble rolls out of the tower right onto the top of the spiral. next up is the wavy track on pillars
+today i started building the actual marble run like my cover. made a funnel tower first, 140mm tall with a hollow tube so the marble drops straight down the middle. then wrapped a 3 turn spiral track around the tower using the same U channel size as my first track (fits 8mm marbles). filled the bottom of the tube and cut a sloped tunnel so the marble rolls out of the tower right onto the top of the spiral.
 
 <img src="https://cdn.hackclub.com/01a24a12-3ec5-775d-93e0-66b969cb91ef/marbew-day3-funnel.png" width="400" /> <img src="https://cdn.hackclub.com/01a24a12-6352-794b-a5e4-84a4c16d60f7/marbew-day3-spiral.png" width="400" />
 
@@ -30,7 +30,7 @@ today i started building the actual marble run like my cover. made a funnel towe
 
 **2h**
 
-finished the wavy run and a finish bowl, then rebuilt the whole thing to actually look like my cover. tower now stands on 4 legs with a base ring, funnel plugs into the top, and the spiral is way wider (2 turns) and slides onto the tower on a sleeve with spokes. the run is a long s curve that snakes down into a spiral bowl with a groove so the marble circles to the middle. split everything into 17 printable parts (tower, funnel, spiral, 6 run pieces, bowl, 7 pillars) with peg joints between pieces and pegs on top of every pillar so it all clicks together. channel is bigger now so 12mm marbles fit
+finished the wavy run and a finish bowl, then rebuilt the whole thing to actually look like my cover. tower now stands on 4 legs with a base ring, funnel plugs into the top, and the spiral is way wider (2 turns) and slides onto the tower on a sleeve with spokes. the run is a long s curve that snakes down into a spiral bowl with a groove so the marble circles to the middle. split everything into 17 printable parts (tower, funnel, spiral, 6 run pieces, bowl, 7 pillars) with peg joints between pieces and pegs on top of every pillar so it all clicks together.
 
 <img src="https://cdn.hackclub.com/01a24a27-3086-7cf2-9dac-d616f3ab8c07/marbew-day4-v2.png" width="400" /> <img src="https://cdn.hackclub.com/01a24a27-fa5c-70f2-bc4b-8c9270ec7467/marbew-day4-front.png" width="400" />
 
