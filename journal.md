@@ -57,8 +57,3 @@ Made every part attachable. Each track joint now has two press fit pegs with sma
 Simulated 10 marbles (12 mm) running through the whole track at once to see where it fails. Three problems showed up. Marbles jammed where they leave the tower, so I added a curved chute that feeds them smoothly into the top of the spiral and recentred the tunnel through the tower. Marbles came into the bowl too fast and flew over the 20 mm rim, so I raised the rim to 40 mm with a notch where the track enters. The spiral rib in the bowl trapped marbles, so I removed it and made the bowl a plain cone. Also moved the spiral supports so they sit right under the track. Now all 10 marbles reach the bowl in about 2 to 4 seconds and every joint still fits.
 
 <img src="https://cdn.hackclub.com/01a24aa1-4a00-79c2-8ab2-a09d378c8d17/frame_mid.png" width="400" /> <img src="https://cdn.hackclub.com/01a24aa1-7651-7bb0-900c-4c06088d4582/marbew_10_marbles.gif" width="400" />
-
-## Next up
-
-- Print the parts and test the peg fit for real
-- Fill in the BOM
