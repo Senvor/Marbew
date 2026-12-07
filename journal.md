@@ -2,8 +2,6 @@
 
 A marble race you can print, designed in Onshape.
 
-> Days 3 to 7: AI (Hark) wrote the Onshape FeatureScript, the fit check scripts and the marble sim, working from my direction. Full details are in my Embassy AI declaration.
-
 ## Day 1 (Learning Onshape)
 
 **1h** · [Timelapse](https://lapse.hackclub.com/timelapse/NCROa61HcKw6)
