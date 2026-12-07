@@ -96,7 +96,9 @@ Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the 
 
 Also in [BOM.csv](BOM.csv).
 
-BOM coming soon, I'm re-checking parts and prices.
+| Item | Qty | Supplier | Cost/item | Total Cost | Link |
+|---|---:|---|---:|---:|---|
+| PLA 3D print - all parts (557.84 g) | 1 | Printing Legion | $27.89 | $27.89 | [v1-parts](https://github.com/Senvor/Marbew/tree/main/CAD/v1-parts) |
 
 ## Tech Stack
 
