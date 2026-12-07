@@ -96,13 +96,7 @@ Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the 
 
 Also in [BOM.csv](BOM.csv).
 
-| Item | Qty | Supplier | Cost/item | Total Cost | Link |
-|---|---:|---|---:|---:|---|
-| PLA+ filament 1.75 mm, 1 kg spool | 1 | Robu.in | $9.18 | $9.18 | https://robu.in/product/pro-range-pla-175mm-3d-printing-filament-1kg-spool-clear/ |
-| 12 mm glass marbles, pack of 10 | 1 | Makerbazar | $0.46 | $0.46 | https://makerbazar.in/products/glass-jumbo-marbles |
-| **Total** | | | | **$9.64** | |
-
-Prices converted from INR at about 85 = $1.
+BOM coming soon, I'm re-checking parts and prices.
 
 ## Tech Stack
 
