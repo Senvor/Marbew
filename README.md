@@ -99,6 +99,8 @@ Also in [BOM.csv](BOM.csv).
 | Item | Qty | Supplier | Cost/item | Total Cost | Link |
 |---|---:|---|---:|---:|---|
 | PLA 3D print - all parts (557.84 g) | 1 | Printing Legion | $27.89 | $27.89 | [v1-parts](https://github.com/Senvor/Marbew/tree/main/CAD/v1-parts) |
+| 12 mm steel balls (20 pcs) | 1 | Omrook | $1.32 | $1.32 | [Omrook](https://omrook.com/solid-iron-ball-12mm-50pcs) |
+| 12 mm glass marbles (10 pcs) | 1 | MakerBazar | $0.46 | $0.46 | [MakerBazar](https://makerbazar.in/products/glass-jumbo-marbles) |
 
 ## Tech Stack
 
