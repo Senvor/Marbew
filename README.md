@@ -16,7 +16,7 @@ A fully 3D-printed marble race that snaps together with press-fit pegs. No glue,
 
 ## What is it?
 
-Marbew is a desk-sized marble race (about 36 x 40 x 22 cm) made only from printed parts and a few glass marbles. Here's what's packed into it:
+Marbew is a desk-sized marble race (about 36 x 40 x 22 cm) made only from printed parts and a few 12 mm steel balls. Here's what's packed into it:
 
 - **A funnel and tower** where you drop the marble in, with a tunnel through the centre.
 - **A double helix spiral** that spins the marble down around the tower.
@@ -118,7 +118,9 @@ Marbew/
 ├── images/                 # README images
 ├── scripts/                # model generator, export and fit checks
 ├── sim/                    # marble physics sim and animation
-└── BOM.csv                 # bill of materials
+├── BOM.csv                 # bill of materials
+├── journal.md              # build journal
+└── LICENSE                 # MIT License
 ```
 
 ## License
