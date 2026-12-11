@@ -125,4 +125,4 @@ Marbew/
 
 ## License
 
-Marbew uses the [MIT License](LICENSE). Use it, change it, share it however you like, just keep the original copyright notice with it.
+This project is licensed under the [MIT License](LICENSE). You're free to use, modify, and share it, as long as the original copyright notice is kept.
