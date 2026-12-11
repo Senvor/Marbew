@@ -4,7 +4,7 @@
 
 **A marble race you can print.**
 
-A fully 3D-printed marble race that snaps together with press-fit pegs. No glue, no screws, no tape.
+Every piece is 3D printed and the whole thing clicks together on press-fit pegs. Nothing to glue, screw or tape.
 
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/Marbew)
 
@@ -16,27 +16,27 @@ A fully 3D-printed marble race that snaps together with press-fit pegs. No glue,
 
 ## What is it?
 
-Marbew is a desk-sized marble race (about 36 x 40 x 22 cm) made only from printed parts and a few 12 mm steel balls. Here's what's packed into it:
+Marbew is a marble run that sits on a desk, roughly 36 x 40 x 22 cm. The only things in it are printed parts and a handful of 12 mm steel balls. It breaks down like this:
 
-- **A funnel and tower** where you drop the marble in, with a tunnel through the centre.
-- **A double helix spiral** that spins the marble down around the tower.
-- **A long wavy track** of 6 runs held up by 7 pillars.
-- **A finish bowl** that catches every marble at the end.
-- **Press-fit pegs at every joint**, so the whole thing just pushes together.
+- **Funnel and tower**: you drop the marble in at the top and it falls through a tunnel down the middle.
+- **Double helix spiral**: wraps around the tower and sends the marble spinning down.
+- **Wavy track**: six runs, held up by seven pillars.
+- **Finish bowl**: sits at the end and collects everything that makes it through.
+- **Press-fit pegs**: every joint uses them, so you just push pieces together.
 
 ## Why I Built It
 
-I wanted a fun desk toy that anyone with a 3D printer can make from a single spool of filament, and that goes together without glue.
+I wanted a desk toy that anybody with a 3D printer could make out of one spool of filament, and I didn't want people hunting for glue halfway through. So the whole design is built around pegs.
 
 ## How to Use It
 
-1. Print and assemble the parts (steps below).
-2. Put the base on a flat table.
-3. Drop a 12 mm marble into the funnel and watch it go. You can drop a bunch one after another.
+1. Print the parts and put them together (steps are further down).
+2. Set the base on a flat table.
+3. Drop a 12 mm marble in the funnel and watch it go. Feel free to send a bunch down one after the other.
 
 ## The CAD Design
 
-The model was made in **Onshape**.
+I modelled everything in **Onshape**.
 
 <div align="center">
   <img src="images/v1-front.png" alt="Marbew front view" width="700" />
@@ -55,12 +55,12 @@ The model was made in **Onshape**.
 <div align="center">
   <img src="images/v1-joint-exploded.png" alt="Track joint exploded view" width="600" />
   <br/>
-  <i>How the track pieces join, with twin press-fit pegs.</i>
+  <i>How two track pieces join, using a pair of press-fit pegs.</i>
 </div>
 
 ## Marble Sim
 
-Before printing, the track was tested with a marble physics sim. 10 marbles dropped in a row all reach the bowl.
+I didn't want to print the whole thing and find out it didn't work, so I ran the track through a marble physics sim first. Ten marbles dropped one after another all end up in the bowl.
 
 <div align="center">
   <img src="sim/marbew_10_marbles.gif" alt="10 marbles sim" width="600" />
@@ -68,7 +68,7 @@ Before printing, the track was tested with a marble physics sim. 10 marbles drop
 
 ## Parts to Print
 
-All print files are in `CAD/v1-parts/` (STL), with a STEP export in `CAD/step/`.
+The STL files live in `CAD/v1-parts/`, and there's a STEP export in `CAD/step/` too.
 
 | Part | Qty | File |
 |---|---:|---|
@@ -79,22 +79,22 @@ All print files are in `CAD/v1-parts/` (STL), with a STEP export in `CAD/step/`.
 | Pillars | 7 | `pillar-1.stl` to `pillar-7.stl` |
 | Finish bowl | 1 | `finish-bowl.stl` |
 
-Suggested settings: PLA or PLA+, 0.2 mm layers, 20% infill, supports on for the spiral and tower. It's about 333 cm³ of plastic solid, so well under one 1 kg spool. Not printed yet, so the pegs may need a small tweak for your printer.
+What I'd use: PLA or PLA+, 0.2 mm layers, 20% infill, and supports turned on for the spiral and the tower. Solid, it comes to about 333 cm³ of plastic, so one 1 kg spool is plenty. One heads up: I haven't printed this yet, so the pegs might need a small tweak to suit your printer.
 
 ## How to Assemble
 
-1. Put the tower on the table. It's the base for everything.
-2. Install pillar 1 first. It's the first track support: its bottom peg goes into the hole in the tower base, and its top peg will hold up the end of the spiral where run 1 joins.
-3. Slide the spiral down over the tower's centre column so its end drops onto pillar 1's top peg.
+1. Stand the tower on the table. Everything else builds off it.
+2. Fit pillar 1 first. It's the first track support. Its bottom peg goes into the hole in the tower base, and its top peg ends up holding the end of the spiral where run 1 joins.
+3. Slide the spiral down over the tower's centre column until its end lands on pillar 1's top peg.
 4. Press the funnel onto the top of the tower.
-5. Join the track in order: spiral to run 1, then run 1 to run 6. Each joint has two pegs on one piece and two holes on the next, just push them together.
-6. Add the remaining pillars (2 to 7), one under each joint. Press each pillar's top peg into the hole under the joint. They go from tallest near the tower to shortest near the bowl.
-7. Join run 6 to the finish bowl the same way, with its two pegs. The track goes over the rim through the notch.
-8. Test with one marble, then a few at once.
+5. Connect the track in order, spiral to run 1, then run 1 through run 6. At each joint one piece has two pegs and the next has two holes, so you just push them together.
+6. Now add pillars 2 to 7, one under each joint, pressing each top peg into the hole under the joint. They go tallest near the tower and get shorter toward the bowl.
+7. Join run 6 to the finish bowl the same way with its two pegs. The track passes over the rim through the notch.
+8. Try one marble first, then a few at once.
 
 ## Bill Of Materials
 
-Also in [BOM.csv](BOM.csv).
+It's also in [BOM.csv](BOM.csv).
 
 | Item | Qty | Supplier | Cost/item | Total Cost | Link |
 |---|---:|---|---:|---:|---|
@@ -104,7 +104,7 @@ Also in [BOM.csv](BOM.csv).
 ## Tech Stack
 
 - **Onshape** - 3D CAD (FeatureScript)
-- **Python (numpy, trimesh)** - model generation, fit checks and the marble sim
+- **Python (numpy, trimesh)** - generates the model, checks the fits and runs the marble sim
 
 ## Project Structure
 
@@ -125,4 +125,4 @@ Marbew/
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). You're free to use, modify, and share it, as long as the original copyright notice is kept.
+Marbew uses the [MIT License](LICENSE). Use it, change it, share it however you like, just keep the original copyright notice with it.
