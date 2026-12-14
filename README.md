@@ -38,6 +38,8 @@ I wanted a desk toy that anybody with a 3D printer could make out of one spool o
 
 I modelled everything in **Onshape**.
 
+Onshape project: https://cad.onshape.com/documents/6e722b97afe982dad0c27d8c/w/847b63fe44fce6bcb835f68c/e/97b4e52ac59deffb3962c3eb
+
 <div align="center">
   <img src="images/v1-front.png" alt="Marbew front view" width="700" />
   <br/>
@@ -68,16 +70,16 @@ I didn't want to print the whole thing and find out it didn't work, so I ran the
 
 ## Parts to Print
 
-The STL files live in `CAD/v1-parts/`, and there's a STEP export in `CAD/step/` too.
+The STL files live in `CAD/v1-parts/`, the STEP file for each part is in `CAD/step/parts/`, and the whole thing as one STEP is `CAD/step/marbew-v1.step`.
 
-| Part | Qty | File |
-|---|---:|---|
-| Tower (base, legs, centre column) | 1 | `tower.stl` |
-| Funnel | 1 | `funnel.stl` |
-| Spiral (double helix) | 1 | `spiral.stl` |
-| Track runs | 6 | `run-1.stl` to `run-6.stl` |
-| Pillars | 7 | `pillar-1.stl` to `pillar-7.stl` |
-| Finish bowl | 1 | `finish-bowl.stl` |
+| Part | Qty | STL | STEP |
+|---|---:|---|---|
+| Tower (base, legs, centre column) | 1 | `tower.stl` | `tower.step` |
+| Funnel | 1 | `funnel.stl` | `funnel.step` |
+| Spiral (double helix) | 1 | `spiral.stl` | `spiral.step` |
+| Track runs | 6 | `run-1.stl` to `run-6.stl` | `run-1.step` to `run-6.step` |
+| Pillars | 7 | `pillar-1.stl` to `pillar-7.stl` | `pillar-1.step` to `pillar-7.step` |
+| Finish bowl | 1 | `finish-bowl.stl` | `finish-bowl.step` |
 
 What I'd use: PLA or PLA+, 0.2 mm layers, 20% infill, and supports turned on for the spiral and the tower. Solid, it comes to about 333 cm³ of plastic, so one 1 kg spool is plenty. One heads up: I haven't printed this yet, so the pegs might need a small tweak to suit your printer.
 
