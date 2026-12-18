@@ -14,6 +14,8 @@ Every piece is 3D printed and the whole thing clicks together on press-fit pegs.
 
 ---
 
+> **Status: in progress.** The design is done and the track has been checked in a marble physics sim, but it hasn't been printed yet.
+
 ## What is it?
 
 Marbew is a marble run that sits on a desk, roughly 36 x 40 x 22 cm. The only things in it are printed parts and a handful of 12 mm steel balls. It breaks down like this:
