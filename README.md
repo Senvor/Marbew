@@ -89,18 +89,18 @@ Print settings I'd use: PLA or PLA+, 0.2 mm layers, 20% infill, and supports on 
 
 ## How to Assemble
 
-1. Stand the tower on the table. Everything else builds off it.
-2. Fit pillar 1 first. It's the first track support. Its bottom peg goes into the hole in the tower base, and its top peg ends up holding the end of the spiral where run 1 joins.
-3. Slide the spiral down over the tower's centre column until its end lands on pillar 1's top peg.
-4. Press the funnel onto the top of the tower.
-5. Connect the track in order, spiral to run 1, then run 1 through run 6. At each joint one piece has two pegs and the next has two holes, so you just push them together.
-6. Now add pillars 2 to 7, one under each joint, pressing each top peg into the hole under the joint. They go tallest near the tower and get shorter toward the bowl.
-7. Join run 6 to the finish bowl the same way with its two pegs. The track passes over the rim through the notch.
-8. Try one marble first, then a few at once.
+1. Put the tower on the table. Everything else is built around it.
+2. Add pillar 1 first, it is the first track support. Its bottom peg goes into the hole in the tower base, and its top peg holds the end of the spiral where run 1 joins.
+3. Slide the spiral down over the centre column of the tower until its end sits on the top peg of pillar 1.
+4. Push the funnel onto the top of the tower.
+5. Join the track in order, the spiral to run 1, then run 1 to run 6. On every joint one piece has two pegs and the next one has two holes, so you just push them together.
+6. Add pillars 2 to 7, one under each joint, and push each top peg into the hole under the joint. The tallest ones go near the tower and they get shorter towards the bowl.
+7. Join run 6 to the finish bowl the same way with its two pegs. The track goes over the rim through the notch.
+8. Test it with one marble first, then try a few at once.
 
 ## Bill Of Materials
 
-It's also in [BOM.csv](BOM.csv).
+The same list is also in [BOM.csv](BOM.csv).
 
 | Item | Qty | Supplier | Cost/item | Total Cost | Link |
 |---|---:|---|---:|---:|---|
@@ -109,8 +109,8 @@ It's also in [BOM.csv](BOM.csv).
 
 ## Tech Stack
 
-- **Onshape** - 3D CAD (FeatureScript)
-- **Python (numpy, trimesh)** - generates the model, checks the fits and runs the marble sim
+- **Onshape** - 3D CAD and FeatureScript
+- **Python (numpy, trimesh)** - generating the model, checking the fits and running the marble sim
 
 ## Project Structure
 
