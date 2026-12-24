@@ -2,9 +2,9 @@
 
 # Marbew
 
-**A marble race you can print.**
+**A marble run you can print and click together.**
 
-Every piece is 3D printed and the whole thing clicks together on press-fit pegs. Nothing to glue, screw or tape.
+What happens when a marble run needs no glue at all? Every piece just pushes into the next one, it turns out.
 
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/Marbew)
 
@@ -14,27 +14,29 @@ Every piece is 3D printed and the whole thing clicks together on press-fit pegs.
 
 ---
 
-> **Status: in progress.** The design is done and the track has been checked in a marble physics sim, but it hasn't been printed yet.
+> **Status: in progress.** The design is finished and I tested the track in a marble physics sim, but I haven't printed it yet.
 
 ## What is it?
 
-Marbew is a marble run that sits on a desk, roughly 36 x 40 x 22 cm. The only things in it are printed parts and a handful of 12 mm steel balls. It breaks down like this:
+It is a desk sized marble run, about 36 x 40 x 22 cm, made only from 3D printed parts and a few 12 mm steel balls. You drop a marble in at the top, it spins down a spiral, rolls along a wavy track and ends up in a bowl at the bottom. Every part joins with press-fit pegs, so there's no glue, screws or tape anywhere.
 
-- **Funnel and tower**: you drop the marble in at the top and it falls through a tunnel down the middle.
-- **Double helix spiral**: wraps around the tower and sends the marble spinning down.
-- **Wavy track**: six runs, held up by seven pillars.
-- **Finish bowl**: sits at the end and collects everything that makes it through.
-- **Press-fit pegs**: every joint uses them, so you just push pieces together.
+It is made of these parts:
+
+- **Funnel and tower**: the marble goes in the funnel and drops through a tunnel down the middle of the tower.
+- **Double helix spiral**: wraps around the tower and spins the marble down.
+- **Wavy track**: six track runs held up by seven pillars.
+- **Finish bowl**: catches every marble at the end.
+- **Press-fit pegs**: used on every joint, so you just push the pieces together.
 
 ## Why I Built It
 
-I wanted a desk toy that anybody with a 3D printer could make out of one spool of filament, and I didn't want people hunting for glue halfway through. So the whole design is built around pegs.
+I wanted to make a desk toy that anyone with a 3D printer can make from just one spool of filament. I also didn't want anyone looking for glue halfway through building it, so I built the whole design around press-fit pegs.
 
 ## How to Use It
 
-1. Print the parts and put them together (steps are further down).
-2. Set the base on a flat table.
-3. Drop a 12 mm marble in the funnel and watch it go. Feel free to send a bunch down one after the other.
+1. Print all the parts and assemble them (the steps are below).
+2. Put the base on a flat table.
+3. Drop a 12 mm marble in the funnel and watch it roll down. You can also drop a bunch of them one after another.
 
 ## The CAD Design
 
