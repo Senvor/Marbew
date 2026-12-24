@@ -40,7 +40,7 @@ I wanted to make a desk toy that anyone with a 3D printer can make from just one
 
 ## The CAD Design
 
-I modelled everything in **Onshape**.
+I made the whole design in **Onshape**.
 
 Onshape project: https://cad.onshape.com/documents/6e722b97afe982dad0c27d8c/w/847b63fe44fce6bcb835f68c/e/97b4e52ac59deffb3962c3eb
 
@@ -61,12 +61,12 @@ Onshape project: https://cad.onshape.com/documents/6e722b97afe982dad0c27d8c/w/84
 <div align="center">
   <img src="images/v1-joint-exploded.png" alt="Track joint exploded view" width="600" />
   <br/>
-  <i>How two track pieces join, using a pair of press-fit pegs.</i>
+  <i>How two track pieces join together with a pair of press-fit pegs.</i>
 </div>
 
 ## Marble Sim
 
-I didn't want to print the whole thing and find out it didn't work, so I ran the track through a marble physics sim first. Ten marbles dropped one after another all end up in the bowl.
+Before printing it, I tested the track in a marble physics sim so I don't end up printing a run that doesn't work. I dropped ten marbles one after another, and all of them made it into the bowl.
 
 <div align="center">
   <img src="sim/marbew_10_marbles.gif" alt="10 marbles sim" width="600" />
@@ -74,7 +74,7 @@ I didn't want to print the whole thing and find out it didn't work, so I ran the
 
 ## Parts to Print
 
-The STL files live in `CAD/v1-parts/`, the STEP file for each part is in `CAD/step/parts/`, and the whole thing as one STEP is `CAD/step/marbew-v1.step`.
+The STL files are in `CAD/v1-parts/`, the STEP file for each part is in `CAD/step/parts/`, and the full model as one STEP file is `CAD/step/marbew-v1.step`.
 
 | Part | Qty | STL | STEP |
 |---|---:|---|---|
@@ -85,7 +85,7 @@ The STL files live in `CAD/v1-parts/`, the STEP file for each part is in `CAD/st
 | Pillars | 7 | `pillar-1.stl` to `pillar-7.stl` | `pillar-1.step` to `pillar-7.step` |
 | Finish bowl | 1 | `finish-bowl.stl` | `finish-bowl.step` |
 
-What I'd use: PLA or PLA+, 0.2 mm layers, 20% infill, and supports turned on for the spiral and the tower. Solid, it comes to about 333 cm³ of plastic, so one 1 kg spool is plenty. One heads up: I haven't printed this yet, so the pegs might need a small tweak to suit your printer.
+Print settings I'd use: PLA or PLA+, 0.2 mm layers, 20% infill, and supports on for the spiral and the tower. The whole thing is about 333 cm³ of plastic if solid, so one 1 kg spool is more than enough. I haven't printed it yet, so the pegs might need a small adjustment for your printer.
 
 ## How to Assemble
 
