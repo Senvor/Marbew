@@ -1,6 +1,6 @@
-import trimesh, glob, numpy as np, sys, json, time
+import trimesh, glob, numpy as np, sys, json, time, os
 from collections import defaultdict
-P=sys.argv[1] if len(sys.argv)>1 else '/workspace/work/Marbew/CAD/v1-parts/'
+P=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'CAD', 'v1-parts', '')
 N=int(sys.argv[2]) if len(sys.argv)>2 else 10
 TMAX=float(sys.argv[3]) if len(sys.argv)>3 else 14
 ms=[trimesh.load(f) for f in sorted(glob.glob(P+'*.stl'))]

@@ -1,6 +1,6 @@
-import numpy as np, subprocess, json, sys, time, base64, zipfile, io, trimesh
+import numpy as np, subprocess, json, sys, time, base64, zipfile, io, os, trimesh
 B="https://cad.onshape.com/api/v10"; D="6e722b97afe982dad0c27d8c"; W="847b63fe44fce6bcb835f68c"; PS="97b4e52ac59deffb3962c3eb"
-R="/workspace/work/Marbew"
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 def curl(*a): return subprocess.run(["curl","-s",*a],capture_output=True).stdout
 def post(url,body): return json.loads(curl("-X","POST","-H","Content-Type: application/json","-d",json.dumps(body),url))
 T=json.loads(curl(f"{B}/partstudios/d/{D}/w/{W}/e/{PS}/tessellatedfaces?chordTolerance=0.00002&angleTolerance=0.05&outputFaceAppearances=false&outputVertexNormals=false&outputFacetNormals=false&outputIndexTable=false"))
@@ -13,4 +13,4 @@ trimesh.util.concatenate(meshes).export(f"{R}/CAD/marbew-v1-full.stl")
 if "img" in sys.argv:
     for v in ("isometric","front","top"):
         j=json.loads(curl("-H","Accept: application/json",f"{B}/partstudios/d/{D}/w/{W}/e/{PS}/shadedviews?viewMatrix={v}&outputHeight=700&outputWidth=1100&pixelSize=0"))
-        open(f"/workspace/work/v2/v_{v}.png","wb").write(base64.b64decode(j["images"][0]))
+        open(f"{R}/v_{v}.png","wb").write(base64.b64decode(j["images"][0]))
