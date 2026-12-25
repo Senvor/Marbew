@@ -131,6 +131,13 @@ Marbew/
 └── LICENSE                 # MIT License
 ```
 
+## What I Learned
+
+- Modelling in Onshape and designing every joint around press-fit pegs
+- Generating parts with Python scripts instead of drawing each one by hand
+- Checking how parts fit together before printing anything
+- Writing a simple marble physics sim to make sure every marble reaches the bowl
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE). You're free to use, modify, and share it, as long as the original copyright notice is kept.
