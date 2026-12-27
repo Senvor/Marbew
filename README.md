@@ -157,10 +157,6 @@ Marbew/
 - Checking how parts fit together before printing anything
 - Writing a simple marble physics sim to make sure every marble reaches the bowl
 
-## AI Usage
-
-<!-- TODO: one or two lines on how you used AI here -->
-
 ## License
 
 This project is licensed under the [MIT License](LICENSE). You're free to use, modify, and share it, as long as the original copyright notice is kept.
