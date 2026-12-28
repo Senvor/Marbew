@@ -16,7 +16,7 @@ What happens when a marble run needs no glue at all? Every piece just pushes int
 
 ---
 
-> **Status: in progress.** The design is finished and I tested the track in a marble physics sim, but I haven't printed it yet.
+The design is finished and I tested the track in a marble physics sim, but I haven't printed it yet.
 
 ## What is it?
 
